@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anok — Sculpteur, artiste plasticien</title>
+<style>
+:root{--bg:#fafaf8;--fg:#161616;--mute:#6b6b66;--line:#e3e3de;--ph:#ebebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--fg:#eee;--mute:#99998f;--line:#2b2b28;--ph:#222220}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Helvetica,Arial,sans-serif;padding:0 clamp(20px,5vw,64px)}
+a{color:inherit;text-decoration:none}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-bottom:28px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0}
+header b{letter-spacing:.2em}
+nav{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.hero{padding:12vh 0 14vh}
+.hero h1{font-size:clamp(34px,6vw,76px);font-weight:300;line-height:1.1;max-width:16ch}
+.hero p{color:var(--mute);margin-top:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{font:inherit;font-size:13px;background:none;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 28px}
+figure[hidden]{display:none}
+.ph{aspect-ratio:4/5;background:var(--ph);display:grid;place-items:center;color:var(--mute);font-size:13px}
+figcaption{margin-top:12px;font-size:14px}
+figcaption span{display:block;color:var(--mute)}
+.text{max-width:62ch;font-size:19px}
+.text p+p{margin-top:16px}
+.cv{list-style:none;max-width:62ch}
+.cv li{padding:14px 0;border-bottom:1px solid var(--line)}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><a href="#top"><b>ANOK</b></a><nav><a href="#oeuvres">Œuvres</a><a href="#demarche">Démarche</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav></header>
+<div class="hero" id="top"><h1>Sculpture, autoportrait, installation</h1><p>Anok, artiste plasticien à Paris</p></div>
+<section id="oeuvres"><h2>Œuvres</h2>
+<div class="filters"><button data-f="tout" aria-pressed="true">Tout</button><button data-f="sculpture" aria-pressed="false">Sculpture</button><button data-f="installation" aria-pressed="false">Installation</button><button data-f="peinture" aria-pressed="false">Peinture</button></div>
+<div class="grid">
+<figure data-c="sculpture"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Sculpture · matériaux, dimensions</span></figcaption></figure>
+<figure data-c="sculpture"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Autoportrait · matériaux, dimensions</span></figcaption></figure>
+<figure data-c="installation"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Installation avec plantes · dimensions</span></figcaption></figure>
+<figure data-c="installation"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Installation · matériaux, dimensions</span></figcaption></figure>
+<figure data-c="peinture"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Transfert photo sur toile · dimensions</span></figcaption></figure>
+<figure data-c="peinture"><div class="ph">Photo à ajouter</div><figcaption><i>Titre</i>, année<span>Peinture · dimensions</span></figcaption></figure>
+</div></section>
+<section id="demarche"><h2>Démarche</h2><div class="text">
+<p>Sculpteur de formation, Anok travaille principalement la sculpture et l'autoportrait.</p>
+<p>Sa pratique s'étend à la peinture et à l'installation, avec notamment un travail autour des plantes et le transfert photographique sur toile.</p>
+</div></section>
+<section id="parcours"><h2>Parcours</h2><ul class="cv">
+<li>Licence, Beaux-Arts de Versailles</li>
+<li>Chargé de cours invité (moulage), Beaux-Arts de Versailles, 2 ans</li>
+<li>Vit et travaille à Paris</li>
+</ul></section>
+<section id="contact"><h2>Contact</h2><div class="text"><p>E-mail à ajouter</p><p>Instagram à ajouter</p></div></section>
+<footer>© 2026 Anok</footer>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('figure').forEach(f=>f.hidden=b.dataset.f!=='tout'&&f.dataset.c!==b.dataset.f);
+}));
+</script>
+</body>
+</html>
