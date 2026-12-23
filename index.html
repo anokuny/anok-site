@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anok.</title><style>
+<title>Anok.</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=EB+Garamond:wght@400;500&display=swap"><style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:300 20px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding:56px 0 24px}
@@ -28,6 +28,11 @@ dialog:not(#intro) button{position:absolute;border:0;background:none;color:#000;
 #intro b{display:block;font:700 76px/1 "Times New Roman",Times,serif;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:4px}
 #intro p{margin:26px 0 20px;font-size:21px}#intro button{border:0;background:#fff;color:#000;font:inherit;font-size:17px;padding:14px 62px;cursor:pointer}
 @media(max-width:640px){header{padding-top:28px}.layout{display:block}nav{display:flex;gap:22px;margin-bottom:32px}nav a{margin:0}.grid{grid-template-columns:repeat(3,1fr);gap:4px}.w span{font-size:12px;padding:4px}dialog:not(#intro){padding:70px 16px 16px}dialog[open]:not(#intro){grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}dialog h3{margin:0 0 6px;font-size:19px}dialog p{font-size:15px}.prev,.next{top:auto;bottom:8px}dialog:not(#intro) div{padding-right:130px}.prev{left:auto;right:64px}}
+
+body{font:400 21px/1.55 "EB Garamond",Garamond,"Times New Roman",serif}
+.logo,#intro b,#about h1,.w span,dialog h3{font-family:"Cormorant Garamond","EB Garamond",Garamond,serif}
+.w span,dialog h3{font-weight:500}.w span{font-size:25px}dialog h3{font-size:28px}
+@media(max-width:640px){.w span{font-size:15px}dialog h3{font-size:23px}dialog p{font-size:17px}}
 </style></head><body><div class="wrap">
 <header><a class="logo" href="#home">Anok.</a>
 <a class="ig" href="https://www.instagram.com/aanok/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a></header>
