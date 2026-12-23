@@ -15,6 +15,8 @@ img{max-width:100%;height:auto;display:block}
 .w{border:0;background:none;padding:0;cursor:zoom-in}.w img{max-height:380px}
 #about{text-align:center}#about>img{margin:0 auto;width:min(360px,100%)}h1{font-size:40px;margin:18px 0 0;line-height:1.1}h2{font-size:17px;margin:0 0 30px}
 .mail{color:#000}
+form{max-width:560px;margin-top:40px}input,textarea{display:block;width:100%;margin-bottom:8px;padding:12px;border:1px solid #767676;background:#f3f3f3;color:#000;font:inherit;font-size:17px;border-radius:0}
+.send{display:flex;align-items:center;gap:16px}#ok{color:#3d7a1f}input[hidden]{display:none}form button{margin-left:auto;padding:10px 22px;border:0;background:#6f6f6f;color:#fff;font:inherit;cursor:pointer}
 dialog{border:0;padding:0;max-width:95vw;max-height:95vh;cursor:zoom-out}dialog img{max-width:95vw;max-height:95vh}dialog::backdrop{background:rgba(255,255,255,.95)}
 @media(max-width:640px){header{padding-top:28px}.layout{display:block}nav{display:flex;gap:22px;margin-bottom:32px}nav a{margin:0}.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
@@ -31,12 +33,22 @@ dialog{border:0;padding:0;max-width:95vw;max-height:95vh;cursor:zoom-out}dialog 
 <p>My will, contradictory to reality, leads me to eradicate them.<br>It gives me a certain freedom.</p>
 <p>This process becomes a repair or precisely a "self-repair".</p>
 <p>My work is always confronted with reality, I'm trying<br>to provoke an aesthetic and spiritual emotion.</p></section>
-<section id="contact"><p><b>Contact</b></p><p><a class="mail" href="mailto:anokuny@gmail.com">anokuny@gmail.com</a></p></section>
+<section id="contact"><p><b>Contact</b></p><p><a class="mail" href="mailto:anokuny@gmail.com">anokuny@gmail.com</a></p>
+<form action="https://formsubmit.co/anokuny@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from your website">
+<input type="hidden" name="_next" value="https://anokuny.github.io/anok-site/?sent=1#contact">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+<input type="text" name="name" placeholder="name *" aria-label="name" required>
+<input type="email" name="email" placeholder="E-mail *" aria-label="E-mail" required>
+<textarea name="message" placeholder="Message" aria-label="Message" rows="9" required></textarea>
+<div class="send"><span id="ok" hidden>Success! Message received.</span><button type="submit">Send</button></div>
+</form></section>
 </main></div></div><dialog><img alt=""></dialog>
 <script>
 function show(){var id=location.hash.slice(1);if(!['home','work','about','contact'].includes(id))id='home';
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',show);show();
+if(location.search.includes('sent=1'))document.getElementById('ok').hidden=false;
 var d=document.querySelector('dialog');document.querySelectorAll('.w').forEach(b=>b.onclick=()=>{d.querySelector('img').src=b.firstChild.src;d.showModal()});d.onclick=()=>d.close();
 </script></body></html>
